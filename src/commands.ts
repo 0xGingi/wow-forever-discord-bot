@@ -459,9 +459,9 @@ async function forever(i: Cmd) {
       .setColor(COLOR.legendary)
       .setThumbnail(icon("raid"))
       .addFields(
-        { name: `${e("clock")} Key dates`, value: [`**Launch** ${ts(LAUNCH)}`, `**Raids open** ${ts(RAIDS_OPEN)}`].join("\n") },
+        { name: `${e("clock")} Key dates`, value: [`**Launch** ${ts(LAUNCH)}`, `**Raids opened** ${ts(RAIDS_OPEN)}`].join("\n") },
         { name: `${e("dungeon")} New dungeons`, value: DUNGEONS.filter((d) => d.isNew).map((d) => `\`${d.levels}\` ${d.name}`).join("\n"), inline: true },
-        { name: `${e("raid")} Raids`, value: RAIDS.map((r) => `\`${String(r.size).padStart(2)}\` ${r.name}${r.isNew ? " *(new)*" : ""} · ${r.opens}`).join("\n"), inline: true },
+        { name: `${e("raid")} Raids`, value: RAIDS.map((r) => `\`${String(r.size).padStart(2)}\` ${r.name}${r.isNew ? " *(new)*" : ""}${r.opens ? ` · opens ${r.opens}` : ""}`).join("\n"), inline: true },
         { name: `${e("dungeon")} Classic dungeons`, value: `${DUNGEONS.filter((d) => !d.isNew).length} more, retuned for Forever. Use \`/lfg\` to browse them.` },
       )],
   });

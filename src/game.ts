@@ -1,7 +1,7 @@
 // WoW Forever reference data. Edit freely when Blizzard changes things: nothing else hardcodes these lists.
 
 export const LAUNCH = Date.parse("2026-11-04T23:00:00Z"); // 3pm PST
-export const RAIDS_OPEN = Date.parse("2026-12-09T23:00:00Z"); // ponytail: Blizzard gave the day, not the hour; launch-time guess
+export const RAIDS_OPEN = Date.parse("2026-12-09T23:00:00Z"); // 3pm PST, worldwide
 
 // ponytail: fan guides say 2-12 letters per part, Blizzard hasn't confirmed, so allow 2-24 rather than reject real names.
 const NAME_PART = /^\p{L}{2,24}$/u;
@@ -83,15 +83,15 @@ export const INSTANCES: Instance[] = [
   d("Scholomance", "57+", "Western Plaguelands"),
   d("Shaper's Terrace", "58-60", "Un'Goro Crater", { isNew: true }),
 
-  // The only raids Blizzard has announced: all unlock Dec 9. Forever is set before Molten Core; the 2027 roadmap's raids are unnamed, add them when they are.
-  r("Barrow Deeps", 10, "Mount Hyjal", { isNew: true, opens: "Dec 9" }),
-  r("Hyjal Summit", 20, "Mount Hyjal", { isNew: true, opens: "Dec 9" }),
-  r("Onyxia's Lair", 40, "Dustwallow Marsh", { opens: "Dec 9" }),
+  // The only raids Blizzard has announced: all unlocked Dec 9. Forever is set before Molten Core; the 2027 roadmap's raids are unnamed, add them when they are.
+  r("Barrow Deeps", 10, "Mount Hyjal", { isNew: true }),
+  r("Hyjal Summit", 20, "Mount Hyjal", { isNew: true }),
+  r("Onyxia's Lair", 40, "Dustwallow Marsh"),
 ];
 export const DUNGEONS = INSTANCES.filter((x) => x.kind === "dungeon");
 export const RAIDS = INSTANCES.filter((x) => x.kind === "raid");
 export const findInstance = (name: string) => INSTANCES.find((x) => x.name.toLowerCase() === name.toLowerCase());
 
-/** Autocomplete label, e.g. "Hyjal Summit · 20-player raid · Mount Hyjal · New · opens Dec 9". */
+/** Autocomplete label, e.g. "Hyjal Summit · 20-player raid · Mount Hyjal · New". */
 export const instanceLabel = (x: Instance) =>
   [x.name, x.kind === "raid" ? `${x.size}-player raid` : `Lv ${x.levels}`, x.zone, x.isNew && "New", x.opens && `opens ${x.opens}`].filter(Boolean).join(" · ");

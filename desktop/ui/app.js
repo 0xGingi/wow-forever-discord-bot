@@ -267,7 +267,7 @@ function guildTab() {
 }
 
 function progressPanel(g) {
-  if (!g.progress.length) return panel("Raid progress", `<p class="muted">Raids open ${fullDate(g.raidsOpen / 1000)} (${rel(g.raidsOpen)}). Boss kills show up here as people sync.</p>`);
+  if (!g.progress.length) return panel("Raid progress", `<p class="muted">No raid kills yet. Boss kills show up here as people sync.</p>`);
   return panel("Raid progress", g.progress.map((r) => {
     const down = Math.max(r.kills.length, r.week); // older addons report counts but not boss names
     const of = Math.max(r.of, down);

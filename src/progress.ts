@@ -1,6 +1,6 @@
 import { EmbedBuilder, type Client } from "discord.js";
 import { db, type Char } from "./db.ts";
-import { CLASSES, RAIDS_OPEN, type ClassName } from "./game.ts";
+import { CLASSES, type ClassName } from "./game.ts";
 import type { Snapshot } from "./savedvars.ts";
 import { bar, COLOR, icon } from "./ui.ts";
 
@@ -88,7 +88,7 @@ export function raidProgress(): RaidState[] {
 export function progressEmbed() {
   const raids = raidProgress();
   const embed = new EmbedBuilder().setAuthor({ name: "uwucrew raid progress", iconURL: icon("raid") ?? undefined }).setColor(COLOR.epic);
-  if (!raids.length) return embed.setDescription(`No raid kills yet. Raids open <t:${RAIDS_OPEN / 1000}:R>, and kills show up here as people sync.`);
+  if (!raids.length) return embed.setDescription(`No raid kills yet. Kills show up here as people sync.`);
   for (const r of raids.slice(0, 25)) {
     const down = Math.max(r.kills.length, r.week); // older addons report counts but not boss names
     const of = Math.max(r.of, down);
