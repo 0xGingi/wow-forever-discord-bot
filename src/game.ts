@@ -2,6 +2,7 @@
 
 export const LAUNCH = Date.parse("2026-11-04T23:00:00Z"); // 3pm PST
 export const RAIDS_OPEN = Date.parse("2026-12-09T23:00:00Z"); // 3pm PST, worldwide
+export const HARDCORE_OPENS = Date.parse("2027-02-04T23:00:00Z"); // 3pm PST
 
 // ponytail: fan guides say 2-12 letters per part, Blizzard hasn't confirmed, so allow 2-24 rather than reject real names.
 const NAME_PART = /^\p{L}{2,24}$/u;

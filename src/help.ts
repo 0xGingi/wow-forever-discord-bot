@@ -60,7 +60,7 @@ const TOPICS: Record<string, Topic> = {
     icon: "hearth",
     blurb: "The uwucrew Sync app fills in your profile",
     body: () => [
-      "The **uwucrew Sync** app and addon sync your level, gear, professions, gold, lockouts and reputation from the game. Level-ups and first raid boss kills get announced automatically, and Hardcore deaths too once Hardcore opens.",
+      "The **uwucrew Sync** app and addon sync your level, gear, professions, gold, lockouts and reputation from the game. Level-ups and first raid boss kills get announced automatically, and Hardcore deaths too once Hardcore opens on February 4.",
       "Open your profession window once in game and your recipes sync too, so guildmates can find you with `/craft`.",
       "",
       `**Recommended:** get the ${app()} and paste the code from ${cmd("sync link")} into it (Settings → Discord link). It installs and updates the addon for you, syncs every time you log out or \`/reload\`, and shows your characters, the guild and raid signups.`,

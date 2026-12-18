@@ -7,7 +7,7 @@ import { db, eventSignups, getChar, getEvent, getTz, setTz, upcomingEvents, user
 import { dmPromoted, postEvent, refreshEventMessage, renderEvent, signUp } from "./events.ts";
 import { fmtTime, parseWhen, whenChoices, ZONES, zoneChoices } from "./time.ts";
 import { syncGroup } from "./groups.ts";
-import { formatCharName, CLASSES, DUNGEONS, findInstance, instanceLabel, LAUNCH, PROFESSIONS, RACES, RAIDS, RAIDS_OPEN, ROLES, type ClassName, type Role } from "./game.ts";
+import { formatCharName, CLASSES, DUNGEONS, findInstance, HARDCORE_OPENS, instanceLabel, LAUNCH, PROFESSIONS, RACES, RAIDS, RAIDS_OPEN, ROLES, type ClassName, type Role } from "./game.ts";
 import { bar, clip, COLOR, dm, e, emojiId, icon, notice } from "./ui.ts";
 import { app, cmd, definition as helpDefinition, getApp, help } from "./help.ts";
 import { announce, isFirstTo60, levelUpEmbed, progressEmbed, PROGRESS_CHANNEL_ID } from "./progress.ts";
@@ -459,7 +459,7 @@ async function forever(i: Cmd) {
       .setColor(COLOR.legendary)
       .setThumbnail(icon("raid"))
       .addFields(
-        { name: `${e("clock")} Key dates`, value: [`**Launch** ${ts(LAUNCH)}`, `**Raids opened** ${ts(RAIDS_OPEN)}`].join("\n") },
+        { name: `${e("clock")} Key dates`, value: [`**Launch** ${ts(LAUNCH)}`, `**Raids opened** ${ts(RAIDS_OPEN)}`, `**Hardcore** ${ts(HARDCORE_OPENS)}`].join("\n") },
         { name: `${e("dungeon")} New dungeons`, value: DUNGEONS.filter((d) => d.isNew).map((d) => `\`${d.levels}\` ${d.name}`).join("\n"), inline: true },
         { name: `${e("raid")} Raids`, value: RAIDS.map((r) => `\`${String(r.size).padStart(2)}\` ${r.name}${r.isNew ? " *(new)*" : ""}${r.opens ? ` · opens ${r.opens}` : ""}`).join("\n"), inline: true },
         { name: `${e("dungeon")} Classic dungeons`, value: `${DUNGEONS.filter((d) => !d.isNew).length} more, retuned for Forever. Use \`/lfg\` to browse them.` },
